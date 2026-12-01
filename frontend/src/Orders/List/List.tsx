@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Loading from "../../Loading/Loading";
 
 function List() {
   const orders = [
@@ -48,10 +49,23 @@ function List() {
   const listEstatus: string[] = [...new Set(orders.map((x) => x.estado))];
 
   const [estatus, setEstatus] = useState("");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   const filteredOrders = estatus
     ? orders.filter((order) => order.estado == estatus)
     : orders;
+
+  if (loading) {
+    return <Loading />;
+  }
 
   return (
     <section className="flex flex-col gap-3">
